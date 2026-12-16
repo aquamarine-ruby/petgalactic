@@ -1,11 +1,11 @@
-# 🐾 PetGalactic
+#  PetGalactic
 
 Sistema de gerenciamento de banco de dados relacional para um petshop integrado.
 
-## 📋 Contexto
+##  Contexto
 O **PetGalactic** é um sistema desenvolvido para centralizar e automatizar as operações diárias de um petshop local, abrangendo desde o atendimento clínico e estético até o controle de estoque e vendas no varejo.
 
-## ⚙️ Regras de Negócio e Entidades
+##  Regras de Negócio e Entidades
 
 ### 1. Clientes e Pets
 * **Clientes (Tutores):** Cadastrados com CPF, nome, telefone e endereço.
@@ -27,10 +27,5 @@ O **PetGalactic** é um sistema desenvolvido para centralizar e automatizar as o
 * **Vendas:** Registra a data, o valor total e o cliente comprador.
 * **Relacionamento:** Uma venda pode conter vários produtos e um produto pode estar presente em várias vendas (`N:N`), armazenando a quantidade vendida de cada item.
 
-## 🗂️ Estrutura do Repositório
-* `pet_galact.ddl.sql`: Script de criação das tabelas, chaves primárias, estrangeiras e restrições.
-* `pet_galact.dml.sql`: Script de povoamento inicial do banco de dados para testes.
-* `pet_galact.dql.sql`: Consultas SQL para extração de relatórios e análise de dados.
-
-## 🛠️ Tecnologias Utilizadas
-* **SGBD:** MySQL *(altere se necessário)*
+##  Tecnologias Utilizadas
+* **SGBD:** MySQL 
