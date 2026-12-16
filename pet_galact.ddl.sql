@@ -109,7 +109,7 @@ CREATE TABLE Funcionarios (
 );
 
 CREATE TABLE Especialidades (
-    id_especialidade INT not null PRIMARY KEY UNSIGNED,
+    id_especialidade INT unsigned not null PRIMARY KEY,
     nome_especialidade VARCHAR(100) NOT NULL,
     categoria VARCHAR(50) NOT NULL,
     descricao VARCHAR(255)
@@ -127,34 +127,88 @@ CREATE TABLE Funcionario_Especialidades (
     FOREIGN KEY (id_especialidade) REFERENCES Especialidades(id_especialidade)
 );
 
- Create Table servico(
+Create Table servico(
   nome VARCHAR(80) Not null,
   idServico INT UNSIGNED NOT NULL PRIMARY KEY,
   preco DECIMAL(8,2) NOT NULL,
   descricao VARCHAR(225) Not null
- );
+);
 
- CREATE Table Agendamento(
+CREATE Table Agendamento(
   data_hora datetime Not null,
   situacao VARCHAR(20),
   idServico INT UNSIGNED NOT NULL,
   idPet INT UNSIGNED NOT NULL,
-  cpf VARCHAR(11), 
+  cpf VARCHAR(11),
 
   primary key(idServico,idPet,cpf),
 
-CONSTRAINT fk_pet
+  CONSTRAINT fk_pet
     FOREIGN KEY (idPet)
     REFERENCES Pet(idPet),
 
-    constraint fk_funcionario
+  constraint fk_funcionarios
     foreign key (cpf)
-    references funcionarios(cpf),
+    references Funcionarios(cpf),
 
-    CONSTRAINT fk_servico
+  CONSTRAINT fk_servicos
     FOREIGN KEY (idServico)
-    REFERENCES Servico(idServico)
+    REFERENCES servico(idServico)
+);
 
+-- =========================================================================
+-- TABELA ATENDIMENTO
+-- Registra a execução do serviço, os horários efetivos e as observações.
+-- Cada agendamento pode originar no máximo um atendimento.
+-- =========================================================================
+CREATE TABLE Atendimento (
+    idAtendimento INT UNSIGNED NOT NULL PRIMARY KEY,
+    data_hora_inicio DATETIME NOT NULL,
+    data_hora_fim DATETIME,
+    situacao VARCHAR(20) NOT NULL,
+    observacoes VARCHAR(500),
+    idServico INT UNSIGNED NOT NULL,
+    idPet INT UNSIGNED NOT NULL,
+    cpf VARCHAR(11) NOT NULL,
 
- );
+    UNIQUE (idServico, idPet, cpf),
 
+    CONSTRAINT fk_atendimento_agendamento
+        FOREIGN KEY (idServico, idPet, cpf)
+        REFERENCES Agendamento(idServico, idPet, cpf)
+);
+
+-- =========================================================================
+-- TABELA PAGAMENTO
+-- Registra a forma, o valor, a data e a situação do pagamento.
+-- Um atendimento pode possuir zero, um ou mais pagamentos.
+-- =========================================================================
+CREATE TABLE Pagamento (
+    idPagamento INT UNSIGNED NOT NULL PRIMARY KEY,
+    forma_pagamento VARCHAR(30) NOT NULL,
+    valor_pago DECIMAL(8,2) NOT NULL,
+    data_pagamento DATETIME,
+    situacao VARCHAR(20) NOT NULL,
+    idAtendimento INT UNSIGNED NOT NULL,
+
+    CONSTRAINT fk_pagamento_atendimento
+        FOREIGN KEY (idAtendimento)
+        REFERENCES Atendimento(idAtendimento)
+);
+
+-- ETAPA 1 - EVOLUÇÃO DA ESTRUTURA (março de 2027)
+-- A recepção passou a distinguir tutores ativos dos que encerraram seu cadastro,
+-- preservando o histórico dos atendimentos realizados.
+ALTER TABLE Cliente
+ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT TRUE;
+
+-- O financeiro precisa registrar o valor dos descontos concedidos em reais.
+-- Os pagamentos antigos começam com desconto zero até a conferência dos recibos.
+ALTER TABLE Pagamento
+ADD COLUMN desconto_aplicado DECIMAL(8,2) NOT NULL DEFAULT 0.00
+CHECK (desconto_aplicado >= 0);
+
+-- O financeiro passou a detalhar modalidades, como cartões e transferências,
+-- exigindo um campo maior para identificar a forma de pagamento.
+ALTER TABLE Pagamento
+MODIFY COLUMN forma_pagamento VARCHAR(80) NOT NULL;
