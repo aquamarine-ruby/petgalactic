@@ -8,24 +8,24 @@ O **PetGalactic** é um sistema desenvolvido para centralizar e automatizar as o
 ##  Regras de Negócio e Entidades
 
 ### 1. Clientes e Pets
-* **Clientes (Tutores):** Cadastrados com CPF, nome, telefone e endereço.
-* **Pets:** Identificados por código único, nome, data de nascimento, peso e raça (cada raça possui um porte associado).
-* **Relacionamento:** Um cliente pode possuir vários pets, mas cada pet pertence a apenas um tutor (`1:N`).
+**Clientes (Tutores):** Cadastrados com CPF, nome, telefone e endereço.
+**Pets:** Identificados por código único, nome, data de nascimento, peso e raça (cada raça possui um porte associado).
+**Relacionamento:** Um cliente pode possuir vários pets, mas cada pet pertence a apenas um tutor (`1:N`).
 
 ### 2. Funcionários e Especialidades
-* **Funcionários:** Registrados com CPF, nome, cargo (ex.: Tosador, Veterinário, Atendente) e percentual de comissão.
-* **Especialidades:** Controle de qualificações técnicas para a execução de serviços específicos.
-* **Relacionamento:** Um funcionário pode ter várias especialidades e uma especialidade pode ser atribuída a vários funcionários (`N:N`).
+**Funcionários:** Registrados com CPF, nome, cargo (ex.: Tosador, Veterinário, Atendente) e percentual de comissão.
+**Especialidades:** Controle de qualificações técnicas para a execução de serviços específicos.
+**Relacionamento:** Um funcionário pode ter várias especialidades e uma especialidade pode ser atribuída a vários funcionários (`N:N`).
 
 ### 3. Serviços e Agendamentos
-* **Catálogo de Serviços:** Contém nome, descrição e preço base (ex.: banho, tosa, consulta).
-* **Agendamentos (Atendimentos):** Conectam um **Pet**, um **Serviço** e o **Funcionário** responsável em uma data e horário específicos, controlando o status (`Agendado`, `Concluído` ou `Cancelado`).
-* **Regra:** Um mesmo pet pode realizar múltiplos serviços no mesmo dia.
+**Catálogo de Serviços:** Contém nome, descrição e preço base (ex.: banho, tosa, consulta).
+**Agendamentos (Atendimentos):** Conectam um **Pet**, um **Serviço** e o **Funcionário** responsável em uma data e horário específicos, controlando o status (`Agendado`, `Concluído` ou `Cancelado`).
+**Regra:** Um mesmo pet pode realizar múltiplos serviços no mesmo dia.
 
 ### 4. Produtos e Vendas
-* **Produtos:** Controle de estoque com código de barras, nome, preço de venda e quantidade disponível (ex.: rações, brinquedos, coleiras).
-* **Vendas:** Registra a data, o valor total e o cliente comprador.
-* **Relacionamento:** Uma venda pode conter vários produtos e um produto pode estar presente em várias vendas (`N:N`), armazenando a quantidade vendida de cada item.
+**Produtos:** Controle de estoque com código de barras, nome, preço de venda e quantidade disponível (ex.: rações, brinquedos, coleiras).
+**Vendas:** Registra a data, o valor total e o cliente comprador.
+**Relacionamento:** Uma venda pode conter vários produtos e um produto pode estar presente em várias vendas (`N:N`), armazenando a quantidade vendida de cada item.
 
 ##  Tecnologias Utilizadas
-* **SGBD:** MySQL 
+**SGBD:** MySQL 
