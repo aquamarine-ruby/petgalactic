@@ -29,3 +29,15 @@ O **PetGalactic** é um sistema desenvolvido para centralizar e automatizar as o
 
 ##  Tecnologias Utilizadas
 **SGBD:** MySQL 
+
+## Modelos / Diagramas
+
+### Diagrama de Entidade e Relacionamento
+
+<img width="538" height="364" alt="image" src="https://github.com/user-attachments/assets/33130355-4ae8-49ba-a479-ffcfcb1d3da3" />
+
+
+### Diagrama Relacional
+
+<img width="455" height="400" alt="image" src="https://github.com/user-attachments/assets/9f933928-bdb3-463c-bfc0-b6ef71831bbe" />
+
