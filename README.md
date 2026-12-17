@@ -34,10 +34,11 @@ O **PetGalactic** é um sistema desenvolvido para centralizar e automatizar as o
 
 ### Diagrama de Entidade e Relacionamento
 
-<img width="538" height="364" alt="image" src="https://github.com/user-attachments/assets/33130355-4ae8-49ba-a479-ffcfcb1d3da3" />
+<img width="1202" height="619" alt="Captura de tela 2026-12-17 094540" src="https://github.com/user-attachments/assets/bb91702c-9b59-4b97-9409-bd1d47c797f9" />
+
 
 
 ### Diagrama Relacional
 
-<img width="455" height="400" alt="image" src="https://github.com/user-attachments/assets/9f933928-bdb3-463c-bfc0-b6ef71831bbe" />
+<img width="598" height="572" alt="Captura de tela 2026-12-17 094150" src="https://github.com/user-attachments/assets/f3359f5c-960f-4dc7-a70b-a7d8e9593025" />
 
